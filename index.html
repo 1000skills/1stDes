@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>일차의료지원센터 — 데스크톱 메인 페이지 와이어프레임</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #F8F7F5; padding: 2rem; }
+.label { font-size: 11px; color: #9A9994; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+.frame { border: 0.5px solid #EEEDEB; border-radius: 12px; overflow: hidden; background: #fff; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 0.5px solid #EEEDEB; }
+.nav-logo { font-size: 15px; font-weight: 500; color: #2C2C2A; display: flex; align-items: center; gap: 8px; }
+.nav-logo .icon { width: 28px; height: 28px; border-radius: 6px; background: #1D9E75; display: flex; align-items: center; justify-content: center; }
+.nav-logo .icon svg { width: 16px; height: 16px; }
+.nav-links { display: flex; gap: 20px; font-size: 13px; color: #5F5E5A; }
+.nav-links span:hover { color: #2C2C2A; cursor: pointer; }
+.admin-btn { font-size: 12px; padding: 6px 14px; border-radius: 8px; border: 0.5px solid #D6D5D2; color: #5F5E5A; background: transparent; cursor: pointer; }
+
+.hero { padding: 48px 24px 40px; text-align: center; background: #F8F7F5; }
+.hero h1 { font-size: 22px; font-weight: 500; color: #2C2C2A; margin-bottom: 10px; }
+.hero p { font-size: 14px; color: #5F5E5A; max-width: 480px; margin: 0 auto 20px; line-height: 1.6; }
+.search-bar { max-width: 420px; margin: 0 auto; display: flex; gap: 8px; }
+.search-bar input { flex: 1; padding: 10px 14px; border-radius: 8px; border: 0.5px solid #D6D5D2; font-size: 13px; background: #fff; color: #2C2C2A; }
+.search-bar button { padding: 10px 18px; border-radius: 8px; background: #1D9E75; color: white; border: none; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+.section { padding: 32px 24px; }
+.section-title { font-size: 16px; font-weight: 500; color: #2C2C2A; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; }
+.section-title a { font-size: 13px; color: #1D9E75; text-decoration: none; font-weight: 400; }
+
+.cat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.cat-card { padding: 20px 16px; border-radius: 12px; border: 0.5px solid #EEEDEB; text-align: center; cursor: pointer; transition: border-color 0.15s; }
+.cat-card:hover { border-color: #D6D5D2; }
+.cat-icon { width: 40px; height: 40px; border-radius: 10px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.cat-card h3 { font-size: 13px; font-weight: 500; color: #2C2C2A; margin-bottom: 4px; }
+.cat-card p { font-size: 11px; color: #5F5E5A; }
+
+.notice-list { display: flex; flex-direction: column; }
+.notice-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 0.5px solid #EEEDEB; }
+.notice-item:last-child { border-bottom: none; }
+.notice-badge { font-size: 11px; padding: 3px 8px; border-radius: 8px; background: #E6F1FB; color: #185FA5; margin-right: 10px; }
+.notice-title { font-size: 13px; color: #2C2C2A; flex: 1; }
+.notice-date { font-size: 12px; color: #9A9994; }
+
+.manual-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.manual-card { border-radius: 12px; border: 0.5px solid #EEEDEB; overflow: hidden; cursor: pointer; transition: border-color 0.15s; }
+.manual-card:hover { border-color: #D6D5D2; }
+.manual-thumb { height: 100px; background: #F8F7F5; display: flex; align-items: center; justify-content: center; }
+.manual-thumb svg { width: 32px; height: 32px; opacity: 0.3; }
+.manual-info { padding: 12px; }
+.manual-info h4 { font-size: 13px; font-weight: 500; color: #2C2C2A; margin-bottom: 4px; }
+.manual-info p { font-size: 11px; color: #5F5E5A; }
+.manual-tag { display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 8px; background: #EAF3DE; color: #3B6D11; margin-top: 6px; }
+
+.footer { padding: 24px; border-top: 0.5px solid #EEEDEB; text-align: center; font-size: 12px; color: #9A9994; line-height: 1.8; }
+.divider { border-top: 0.5px solid #EEEDEB; }
+
+@media (max-width: 640px) {
+  body { padding: 1rem; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); }
+  .manual-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<p class="label">Desktop — 메인 페이지</p>
+<div class="frame">
+  <nav class="nav">
+    <div class="nav-logo">
+      <div class="icon"><svg viewBox="0 0 16 16" fill="none"><path d="M8 1L2 5v6l6 4 6-4V5L8 1z" stroke="white" stroke-width="1.5" fill="none"/><circle cx="8" cy="7.5" r="2" fill="white"/></svg></div>
+      일차의료지원센터
+    </div>
+    <div class="nav-links">
+      <span style="color:#2C2C2A;font-weight:500">홈</span>
+      <span>자료실</span>
+      <span>공지사항</span>
+      <span>고객문의</span>
+      <span>센터소개</span>
+    </div>
+    <button class="admin-btn">관리자</button>
+  </nav>
+
+  <div class="hero">
+    <h1>일차의료 교육자료를 한곳에서</h1>
+    <p>환자 및 의료돌봄인력을 위한 교육 매뉴얼, 가이드라인, 공지사항을 확인하세요.</p>
+    <div class="search-bar">
+      <input placeholder="자료 검색 (예: 고혈압 관리 매뉴얼)" />
+      <button>검색</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">카테고리별 자료 <a href="#">전체보기</a></div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#E1F5EE;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M6 6h8M6 10h8M6 14h5" stroke="#1D9E75" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>교육 매뉴얼</h3>
+        <p>9권 시리즈</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#E6F1FB;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2" width="14" height="16" rx="2" stroke="#378ADD" stroke-width="1.5"/><path d="M7 7h6M7 10h6M7 13h4" stroke="#378ADD" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>가이드라인</h3>
+        <p>진료 지침</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#FAEEDA;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="8" r="4" stroke="#BA7517" stroke-width="1.5"/><path d="M4 17c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="#BA7517" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>환자 교육</h3>
+        <p>환자용 자료</p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon" style="background:#EEEDFE;">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 14l4-4 3 3 7-7" stroke="#7F77DD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>서식/양식</h3>
+        <p>업무 서식</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">최신 매뉴얼</div>
+    <div class="manual-grid">
+      <div class="manual-card">
+        <div class="manual-thumb"><svg viewBox="0 0 32 32"><rect x="6" y="2" width="20" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="manual-info">
+          <h4>제1권: 만성질환 관리</h4>
+          <p>고혈압, 당뇨병 통합관리</p>
+          <span class="manual-tag">PDF</span>
+        </div>
+      </div>
+      <div class="manual-card">
+        <div class="manual-thumb"><svg viewBox="0 0 32 32"><rect x="6" y="2" width="20" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="manual-info">
+          <h4>제2권: 노인돌봄</h4>
+          <p>노인 건강관리 가이드</p>
+          <span class="manual-tag">PDF</span>
+        </div>
+      </div>
+      <div class="manual-card">
+        <div class="manual-thumb"><svg viewBox="0 0 32 32"><rect x="6" y="2" width="20" height="28" rx="2" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div>
+        <div class="manual-info">
+          <h4>제3권: 방문건강관리</h4>
+          <p>재가 환자 관리 매뉴얼</p>
+          <span class="manual-tag">PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section">
+    <div class="section-title">공지사항 <a href="#">더보기</a></div>
+    <div class="notice-list">
+      <div class="notice-item">
+        <span class="notice-badge">공지</span>
+        <span class="notice-title">2026년 상반기 교육 일정 안내</span>
+        <span class="notice-date">2026.04.08</span>
+      </div>
+      <div class="notice-item">
+        <span class="notice-badge">공지</span>
+        <span class="notice-title">교육 매뉴얼 제4권 신규 발간 안내</span>
+        <span class="notice-date">2026.04.01</span>
+      </div>
+      <div class="notice-item">
+        <span class="notice-badge" style="background:#FAEEDA;color:#854F0B;">안내</span>
+        <span class="notice-title">홈페이지 이용 가이드</span>
+        <span class="notice-date">2026.03.25</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    일차의료지원센터<br>
+    주소: 서울특별시 OO구 OO로 000 | 전화: 02-0000-0000<br>
+    &copy; 2026 일차의료지원센터. All rights reserved.
+  </div>
+</div>
+
+</body>
+</html>
